@@ -21,9 +21,15 @@ const App = () => {
       name:'State of a component',
       exercices: 14,
       id: 3
+    },
+    {
+      name: 'Redux',
+      exercices: 11,
+      id: 4
     }
   ]
 };
+
     return ( <div>
         <Course course={course} />
     </div> );
