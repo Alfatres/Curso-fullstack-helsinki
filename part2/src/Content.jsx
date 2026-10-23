@@ -5,7 +5,7 @@ const Content = ({parts}) => {
             {parts.map(part => (
                 <Part key={part.id} name={part.name} exercices={part.exercices}  />
             ))}
-
+            <br />
             </div>
         );
 }

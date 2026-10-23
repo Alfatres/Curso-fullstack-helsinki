@@ -1,9 +1,10 @@
-import { useState } from "react";
+
 import Course from "./Course";
 
 
 const App = () => {
-    const course = {
+    const course = [
+{
   id: 1,
   name: 'Half Stack application development',
   parts: [
@@ -28,11 +29,31 @@ const App = () => {
       id: 4
     }
   ]
-};
+},
+{
+  id: 2,
+  name: 'Node.js',
+  parts: [
+    {
+      name:'Routing',
+      exercices: 3,
+      id: 1
+    },
+    {
+      name: 'Middlewares',
+      exercices: 7,
+      id: 2
+    }
+  ]
+}
+];
 
     return ( <div>
-        <Course course={course} />
-    </div> );
+              <h1>Web development curriculum</h1>
+              {course.map(course => (
+                <Course key={course.id} course={course} />
+              ))}
+            </div> );
 }
  
 export default App;
