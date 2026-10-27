@@ -14,13 +14,21 @@ const App = () => {
   const addName = (event) => {
     event.preventDefault();
     console.log(event.target);
+
+    const duplicado = person.some(person => person.name.toUpperCase() === newName.toUpperCase() );
+    
+    if (duplicado) {
+      alert(`${newName} is already added to phonebook`);
+      return;
+    }
     
     const nameObject = {
       name: newName      
     }
-    setPerson(person.concat(nameObject));
-    setNewName('');
-  };
+
+    setPerson([...person, nameObject]);
+    setNewName('');}
+  
 
   const handleNewNameChange = (event) => {
     console.log(event.target.value);
