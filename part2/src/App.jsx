@@ -1,20 +1,40 @@
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import axios from 'axios'
+import Note from './components/Note'
 
 
 const App = () => {
 
-  const [person, setPerson] = useState([
-    {name: 'Arto Hellas', number: 424-5972171},
-    {name: 'Adrian Rivas',number: 414-6543287},
-    {name: 'Sebastian Apostol',number:426-9574536},
-    {name: 'Martin Rivas',number:412-9572135},
-    {name: 'Leandro Rivas',number:416-5974030}
+  /*const [person, setPerson] = useState([
+    {name: 'Arto Hellas', number: 424-5972171, id: 1},
+     { name: 'Ada Lovelace', number: '39-44-5323523', id: 2 },
+    { name: 'Dan Abramov', number: '12-43-234345', id: 3 },
+    { name: 'Mary Poppendieck', number: '39-23-6423122', id: 4 }
   ]);
 
   const [newName,setNewName] = useState('')
   const [newNumber, setNewNumber] = useState('')
-  const [filter, setFilter] = useState('')
+  const [filter, setFilter] = useState('')*/
+  
+  const [persons, setPersons] = useState([]);
+  const [newName,setNewName] = useState('');
+  const [newNumber, setNewNumber] = useState('')
+  const [filter, setFilter] = useState('');
+
+  useEffect(() => {
+    console.log('effect')
+    axios.get('http://localhost:3001/persons')
+    .then(response => {
+      console.log('promise  fulfilled');
+      setPersons(response.data)  
+    })
+    .catch(error => console.error(error));
+    
+  }, []);
+  
+  //console.log("render", persons.length, 'note');
+  
 
   const addName = (event) => {
     event.preventDefault();
@@ -34,14 +54,14 @@ const App = () => {
       number: newNumber      
     }
 
-    setPerson([...person, nameObject]);
+    setPerson([...persons, nameObject]);
     setNewName('');
     setNewNumber('');
   }
   
   const personToShow = filter === ''
-  ? person
-  : person.filter(person => 
+  ? persons
+  : persons.filter(person => 
       person.name.toUpperCase().includes(filter.toUpperCase())
   );
 
@@ -88,6 +108,7 @@ const App = () => {
             <button type="submit" >add</button>
           </div>
         </form>
+
         <div>debug: {newName}</div>
         <h2>Numbers</h2>
         {personToShow.map((person, index) => (
