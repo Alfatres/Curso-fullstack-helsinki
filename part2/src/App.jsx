@@ -1,21 +1,12 @@
 
 import { useState, useEffect } from "react";
-import axios from 'axios'
-import Note from './components/Note'
+import Filter from "./Filter";
+import PersonForm from "./PersonForm";
+import Persons from "./Persons";
+import personsService from "./services/personsService";
 
 
 const App = () => {
-
-  /*const [person, setPerson] = useState([
-    {name: 'Arto Hellas', number: 424-5972171, id: 1},
-     { name: 'Ada Lovelace', number: '39-44-5323523', id: 2 },
-    { name: 'Dan Abramov', number: '12-43-234345', id: 3 },
-    { name: 'Mary Poppendieck', number: '39-23-6423122', id: 4 }
-  ]);
-
-  const [newName,setNewName] = useState('')
-  const [newNumber, setNewNumber] = useState('')
-  const [filter, setFilter] = useState('')*/
   
   const [persons, setPersons] = useState([]);
   const [newName,setNewName] = useState('');
@@ -24,40 +15,48 @@ const App = () => {
 
   useEffect(() => {
     console.log('effect')
-    axios.get('http://localhost:3001/persons')
-    .then(response => {
+    personsService.getAll()
+    .then(data => {
       console.log('promise  fulfilled');
-      setPersons(response.data)  
+      setPersons(data)  
     })
     .catch(error => console.error(error));
     
   }, []);
-  
-  //console.log("render", persons.length, 'note');
   
 
   const addName = (event) => {
     event.preventDefault();
     console.log(event.target);
 
-    const duplicado = person.some(person => person.name.toUpperCase() === newName.toUpperCase() );
+    const nameUp = newName.toUpperCase
+
+    const duplicado = persons.some(person => person.name.toUpperCase() === newName.toUpperCase() );
     //const duplicNumber = person.some(person => person.number === newNumber);
     
     if (duplicado) {
-      alert(`${newName} is already added to phonebook`);
+      alert(`${nameUp} is already added to phonebook`);
       setNewName('')
       return;
     }
     
     const nameObject = {
-      name: newName,
-      number: newNumber      
+      name: nameUp,
+      number: newNumber     
     }
 
-    setPerson([...persons, nameObject]);
+    personsService
+    .create(nameObject)
+    .then(response => {
+    setPersons(persons.concat(response));
     setNewName('');
     setNewNumber('');
-  }
+      console.log(response);
+    })
+    .catch(error => {
+      alert(`the persons '${persons.content}' was already deleted from server`);      
+    });
+  };
   
   const personToShow = filter === ''
   ? persons
@@ -65,12 +64,29 @@ const App = () => {
       person.name.toUpperCase().includes(filter.toUpperCase())
   );
 
+  const deletePerson = (id, name) => {
+
+    if (window.confirm(`Delete ${name}?`)) {
+      personsService
+      .remove(id)
+      .then(() => {
+        //si el servidor lo borra, lo quitamos del estado con filter
+        setPersons(persons.filter(person => person.id !== id ))
+      })
+      .catch(error => {
+        alert(`The person '${name}' was already deleted from server`);
+        //Lo quitamos del estado aunque falle
+        setPersons(persons.filter(person => person.id !== id));
+      });
+    }
+  }
+
   const handleNewNameChange = (event) => {
     console.log(event.target.value);
-    setNewName(event.target.value.toUpperCase())
+    setNewName(event.target.value)
   };
 
-  const handleNumberChange = (event) => {
+  const handleNewNumberChange = (event) => {
     console.log(event.target.value);
     setNewNumber(event.target.value)
     
@@ -86,36 +102,29 @@ const App = () => {
     return ( 
       <div>
         <h2>Phonebook</h2>
-          <div>
-            filter shown with <input 
-            value={filter}
-            onChange={handleFiterChange} />  
-          </div>
-        <form onSubmit={addName} >
-          
-          <div>
-            <h2>Add a new</h2>
-            name <input 
-           value={newName} 
-           onChange={handleNewNameChange} />
-          </div> <br />
-          <div>
-            number <input 
-            value={newNumber}
-            onChange={handleNumberChange} />
-          </div>
-          <div>
-            <button type="submit" >add</button>
-          </div>
-        </form>
+     
+         <Filter 
+          value={filter}
+          onChange={handleFiterChange} />  
 
-        <div>debug: {newName}</div>
-        <h2>Numbers</h2>
-        {personToShow.map((person, index) => (
-          <div key={index} >
-            {person.name}  {person.number}
-          </div>
-        ))}
+          <h3>Add a new</h3>
+
+        <PersonForm
+         onSubmit={addName}
+         newName={newName} 
+         handleNameChange={handleNewNameChange}
+         newNumber={newNumber}
+         handleNumberChange={handleNewNumberChange}
+         />
+
+         <h3>Numbers</h3>
+
+        <Persons
+        debug={newName}
+        persons={personToShow}
+        onDelete={deletePerson}
+        />
+
       </div>
     );
 }
