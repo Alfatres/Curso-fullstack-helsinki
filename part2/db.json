@@ -15,11 +15,21 @@
       "number": "12-43-234345",
       "id": "3"
     },
-      {
-    "name": "Mary Poppendieck",
-    "number": "39-23-6423122",
-    "id": "4"
-  }
+    {
+      "name": "Mary Poppendieck",
+      "number": "39-23-6423122",
+      "id": "4"
+    },
+    {
+      "name": "ADRIAN RIVAS",
+      "number": "1234509",
+      "id": "mM8slTInCe4"
+    },
+    {
+      "name": "LEANDRO RIVAS",
+      "number": "5464564564",
+      "id": "bgbx8q6dfSI"
+    }
   ],
   "$schema": "./node_modules/json-server/schema.json"
 }
