@@ -5,6 +5,7 @@ import PersonForm from "./PersonForm";
 import Persons from "./Persons";
 import personsService from "./services/personsService";
 import './index.css'
+import Notificacion from "./Notificacion";
 
 
 const App = () => {
@@ -13,6 +14,7 @@ const App = () => {
   const [newName,setNewName] = useState('');
   const [newNumber, setNewNumber] = useState('')
   const [filter, setFilter] = useState('');
+  const [exitoMessage, setExitoMessage] = useState(null)
 
   useEffect(() => {
     console.log('effect')
@@ -24,6 +26,13 @@ const App = () => {
     .catch(error => console.error(error));
     
   }, []);
+
+  const shwoNotification = (message) => {
+    setExitoMessage(message);
+    setTimeout(() => {
+        setExitoMessage(null);
+    }, 2000)
+  }
   
 
   const addName = (event) => {
@@ -46,23 +55,21 @@ const App = () => {
         replace the old number with a new one?`);
 
     
-      if (confirmar && newNumber !== '') {
+      if (confirmar) {
         const updatedNumber = {...duplicado, number: newNumber}
 
         personsService
         .update(duplicado.id, updatedNumber)
         .then(promise => {
           setPersons(persons.map(p => p.id !== duplicado.id ? p : promise))
-          setNewName('')
-          setNewNumber('')
+          shwoNotification(`update ${duplicado.name}'s number`);
+          setNewName('');
+          setNewNumber('');
         })
         .catch(error => {
           alert( `The person '${duplicado.name}' was already deleted from server`);
           setPersons(persons.filter(p => p.id !== duplicado.id));
         })
-      } else {
-        alert('Debe agregar un numero de telefono')
-        //return;
       }
       return;
     }
@@ -77,6 +84,7 @@ const App = () => {
     .create(nameObject)
     .then(response => {
     setPersons(persons.concat(response));
+    shwoNotification(`add ${response.name}`)
     setNewName('');
     setNewNumber('');
       console.log(response);
@@ -109,23 +117,6 @@ const App = () => {
     }
   }
 
-  /*const updateNumber = (id, name, oldNumber) => {
-    const newNumber = window.prompt(`update number of ${name}. old number ${oldNumber}`);
-    if (!newNumber) return;
-
-    const changePersons = {name: name, number: newNumber}
-
-    personsService
-    .update(id, changeNumber)
-    .then(response => {
-      setPersons(persons.map(p => p.id !== id ? p : response))
-    })
-    .catch(error => {
-    alert(`The person '${name}' was already deleted from server`)
-    setPersons(persons.filter(p => p.id !== id));
-    })
-  }*/
-
   const handleNewNameChange = (event) => {
     console.log(event.target.value);
     setNewName(event.target.value)
@@ -147,6 +138,8 @@ const App = () => {
     return ( 
       <div>
         <h2>Phonebook</h2>
+
+     <Notificacion message={exitoMessage}/> <br />
      
          <Filter 
           value={filter}
