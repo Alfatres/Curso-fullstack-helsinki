@@ -15,5 +15,16 @@ h3 {
     border-style: solid;
     padding: 10px;
     margin-bottom: 10px;
-    width: 300px;
+    width: 370px;
 } 
+
+.error {
+    color: rgb(172, 8, 8);
+    background: lightcoral;
+    font-size: 20px;
+    border-radius: 5px;
+    border-style: solid;
+    padding: 10px;
+    margin-bottom: 10px;
+    width: 370px; 
+}

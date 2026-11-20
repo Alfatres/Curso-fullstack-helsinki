@@ -1,4 +1,4 @@
-const Notificacion = ({message}) => {
+const MessageExito = ({message}) => {
     if (message === null) {
         return null;
     }
@@ -9,4 +9,4 @@ const Notificacion = ({message}) => {
     );
 }
  
-export default Notificacion;
+export default MessageExito;

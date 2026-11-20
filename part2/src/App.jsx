@@ -5,7 +5,9 @@ import PersonForm from "./PersonForm";
 import Persons from "./Persons";
 import personsService from "./services/personsService";
 import './index.css'
-import Notificacion from "./Notificacion";
+import MessageExito from "./MessageExito";
+import MessageError from "./MessageError";
+
 
 
 const App = () => {
@@ -14,7 +16,8 @@ const App = () => {
   const [newName,setNewName] = useState('');
   const [newNumber, setNewNumber] = useState('')
   const [filter, setFilter] = useState('');
-  const [exitoMessage, setExitoMessage] = useState(null)
+  const [exitoMessage, setExitoMessage] = useState(null);
+  const [errorMessage, setErrorMesssage] = useState(null);
 
   useEffect(() => {
     console.log('effect')
@@ -33,7 +36,13 @@ const App = () => {
         setExitoMessage(null);
     }, 2000)
   }
-  
+
+  const showNotificationError = (message) => {
+    setErrorMesssage(message);
+    setTimeout(() => {
+      setErrorMesssage(null)
+    }, 2000);
+  }
 
   const addName = (event) => {
     event.preventDefault();
@@ -67,7 +76,7 @@ const App = () => {
           setNewNumber('');
         })
         .catch(error => {
-          alert( `The person '${duplicado.name}' was already deleted from server`);
+          showNotificationError( `The person '${duplicado.name}' was already deleted from server`);
           setPersons(persons.filter(p => p.id !== duplicado.id));
         })
       }
@@ -90,7 +99,7 @@ const App = () => {
       console.log(response);
     })
     .catch(error => {
-      alert(`Error adding '${nameUp}': ${error.message}`);      
+      showNotificationError(`The person '${nameUp}' was already deleted from server`)
     });
   };
   
@@ -100,6 +109,7 @@ const App = () => {
       person.name.toUpperCase().includes(filter.toUpperCase())
   );
 
+//*** DELETE */  
   const deletePerson = (id, name) => {
 
     if (window.confirm(`Delete ${name}?`)) {
@@ -139,7 +149,9 @@ const App = () => {
       <div>
         <h2>Phonebook</h2>
 
-     <Notificacion message={exitoMessage}/> <br />
+     <MessageExito message={exitoMessage}/> 
+     <MessageError message={errorMessage} />
+     <br />
      
          <Filter 
           value={filter}
