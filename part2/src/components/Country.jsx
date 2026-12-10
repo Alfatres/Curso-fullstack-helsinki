@@ -10,6 +10,8 @@ const Country = ({countr}) => {
             <br />
             <br />
             Area: {countr.area} km²
+            <br />
+            cca3: {countr.cca3}
     
             <h2>Language</h2>
 

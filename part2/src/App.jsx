@@ -8,6 +8,7 @@ const App = () => {
   
   const [country, setCountry] = useState([]);
   const [search, setSearch] = useState('');
+  const [selectedCountry, setSelectedCountry] = useState(null)
 
   
   useEffect(() => {
@@ -22,12 +23,17 @@ const App = () => {
   }, []);
 
 
-const searchCountry = search === ''
-  ? country
-  : country.filter(countr => countr.name.common.toUpperCase().includes(search.toUpperCase()));
+const searchCountry = search
+  ? country.filter(countr => countr.name.common.toUpperCase().includes(search.toUpperCase()))
+  : [];
 
 
 const content = () => {
+
+  if (selectedCountry) {
+    return <Country countr={selectedCountry}/>
+  }
+
 if (searchCountry.length > 10) {
   return <p>Too many matches, specify another filter</p>
 }
@@ -37,9 +43,12 @@ if (searchCountry.length > 1 && searchCountry.length <= 10) {
     <div>
       <ul>
           {searchCountry.map(countr => (
-            <li key={countr.name.common} >{countr.name.common}</li>
+            <li key={countr.cca3} >
+              {countr.name.common}
+              <button onClick={() => setSelectedCountry(countr) } >Show</button>
+            </li>
           ))}
-      </ul>
+      </ul>      
     </div>
   )  
 }
@@ -56,9 +65,15 @@ return null;
 
 };
 
+const handleShowCountry = (e) => {
+  console.log(e.target.value);
+  <Country countr={searchCountry[0]}/>;
+}
   
 const hadleSearchChange = (event) => {
     setSearch(event.target.value)
+    //***** ***** */
+    setSelectedCountry(null);
   }
   
 
