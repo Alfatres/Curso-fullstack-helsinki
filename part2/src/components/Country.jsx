@@ -1,12 +1,15 @@
+import Clima from "./Clima";
+
 const Country = ({countr}) => {
     const language = countr.languages ? Object.values(countr.languages) : [];
+    const capitall = countr.capital ? countr.capital[0] : 'N/A';
     return ( 
         <div>
 
             <div>
                 <h1>{countr.name.common}</h1>
             </div> 
-            Capital: {countr.capital ? countr.capital[0] : 'N/A' }
+            Capital: {capitall}
             <br />
             <br />
             Area: {countr.area} km²
@@ -29,6 +32,8 @@ const Country = ({countr}) => {
                 alt={`flag of ${countr.name.common}`}
                 style={{width:'150px'}}
             />
+
+            {capitall && <Clima capital={capitall} />}
 
         </div>
      );
